@@ -1,0 +1,822 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Scrapbook Container */
+.scrapbook-container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    perspective: 1000px;
+}
+
+/* Page Styles */
+.page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #fff;
+    transform: rotateY(90deg);
+    transform-origin: left center;
+    transition: transform 0.8s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.page.active {
+    transform: rotateY(0deg);
+}
+
+.page.prev {
+    transform: rotateY(-90deg);
+}
+
+/* Cover Page */
+.cover-page {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+    text-align: center;
+    color: #333;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.cover-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="hearts" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><text x="10" y="15" text-anchor="middle" font-size="12" fill="rgba(255,255,255,0.1)">♥</text></pattern></defs><rect width="100" height="100" fill="url(%23hearts)"/></svg>');
+    pointer-events: none;
+}
+
+.cover-content {
+    max-width: 450px;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cover-title h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    background: linear-gradient(45deg, #d63384, #ff6b9d, #e91e63);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    from {
+        filter: drop-shadow(0 0 5px rgba(214, 51, 132, 0.3));
+    }
+    to {
+        filter: drop-shadow(0 0 15px rgba(214, 51, 132, 0.6));
+    }
+}
+
+.subtitle {
+    font-size: 1.4rem;
+    color: #8e44ad;
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    animation: fadeInUp 1s ease-out 0.3s both;
+}
+
+.dedication {
+    font-size: 1.1rem;
+    color: #d63384;
+    margin-bottom: 2rem;
+    font-style: italic;
+    font-weight: 500;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    animation: fadeInUp 1s ease-out 0.6s both;
+}
+
+.cover-image {
+    margin: 2rem 0;
+    animation: fadeInUp 1s ease-out 0.9s both;
+}
+
+.photo-placeholder {
+    width: 250px;
+    height: 250px;
+    border: 3px dashed #d63384;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.9);
+    margin: 0 auto;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    backdrop-filter: blur(5px);
+}
+
+.photo-placeholder:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.photo-placeholder i {
+    font-size: 3rem;
+    color: #d63384;
+    margin-bottom: 1rem;
+}
+
+.photo-placeholder p {
+    color: #6c757d;
+    font-size: 1rem;
+}
+
+.open-book-btn {
+    background: linear-gradient(45deg, #d63384, #ff6b9d);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(214, 51, 132, 0.4);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    position: relative;
+    z-index: 10001;
+    margin-top: 1.5rem;
+    animation: fadeInUp 1s ease-out 1.2s both;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.open-book-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, #ff6b9d, #d63384);
+    border-radius: 50px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+.open-book-btn:hover::before {
+    opacity: 1;
+}
+
+.open-book-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(214, 51, 132, 0.6);
+}
+
+.open-book-btn i {
+    margin-right: 0.5rem;
+}
+
+/* Scrapbook Pages */
+.scrapbook-pages {
+    display: none;
+}
+
+.scrapbook-pages.active {
+    display: block;
+}
+
+.scrapbook-page {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 2rem;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-content {
+    max-width: 1200px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 3px solid #d63384;
+    background: linear-gradient(90deg, #d63384, #ff6b9d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.page-header h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    font-weight: 600;
+    background: linear-gradient(45deg, #d63384, #ff6b9d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.page-header h2 i {
+    margin-right: 0.5rem;
+}
+
+.page-number {
+    background: #d63384;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Content Grid */
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    flex: 1;
+}
+
+.text-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.story-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 2rem;
+    text-align: justify;
+}
+
+.memory-box {
+    background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+}
+
+.memory-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+.memory-box h3 {
+    color: #d63031;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.memory-box p {
+    margin-bottom: 0.5rem;
+    color: #2d3436;
+    font-weight: 500;
+}
+
+.photo-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.photo-content .photo-placeholder {
+    width: 100%;
+    height: 400px;
+    max-width: 500px;
+}
+
+/* Moments Grid */
+.moments-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    flex: 1;
+}
+
+.moment-card {
+    background: rgba(255,255,255,0.9);
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(5px);
+}
+
+.moment-card:hover {
+    transform: translateY(-5px);
+}
+
+.moment-card .photo-placeholder.small {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+}
+
+.moment-card h4 {
+    color: #d63384;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.moment-card p {
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Photo Gallery */
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    flex: 1;
+}
+
+.gallery-item {
+    aspect-ratio: 1;
+}
+
+.gallery-item .photo-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+}
+
+/* Love Letters */
+.love-letters {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    flex: 1;
+}
+
+.letter {
+    background: rgba(255,255,255,0.9);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    border-left: 5px solid #d63384;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: all 0.3s ease;
+}
+
+.letter:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+.letter h3 {
+    color: #d63384;
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+}
+
+.letter p {
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+.letter ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.letter li {
+    padding: 0.5rem 0;
+    color: #333;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.letter li:before {
+    content: "💕";
+    position: absolute;
+    left: 0;
+}
+
+/* Messages Grid */
+.messages-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    flex: 1;
+}
+
+.message-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-top: 4px solid #d63384;
+}
+
+.message-card h4 {
+    color: #d63384;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.message-card p {
+    color: #333;
+    line-height: 1.6;
+    font-style: italic;
+}
+
+/* Birthday Content */
+.birthday-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    flex: 1;
+}
+
+.birthday-message {
+    background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.birthday-message h3 {
+    color: #d63031;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.birthday-message p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #2d3436;
+    margin-bottom: 1.5rem;
+}
+
+.birthday-wishes {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.birthday-wishes h3 {
+    color: #d63384;
+    margin-bottom: 2rem;
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+.wish-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.wish-item {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    padding: 1rem;
+    border-radius: 10px;
+    color: #333;
+    font-weight: 500;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.wish-item:hover {
+    transform: scale(1.05);
+}
+
+/* Navigation */
+.navigation {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: none; /* Hidden by default, shown when scrapbook is open */
+    align-items: center;
+    gap: 1rem;
+    background: rgba(255,255,255,0.95);
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+    z-index: 9999;
+    border: 2px solid rgba(214, 51, 132, 0.2);
+}
+
+.nav-btn {
+    background: linear-gradient(45deg, #d63384, #ff6b9d);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    position: relative;
+    z-index: 10000;
+    box-shadow: 0 3px 10px rgba(214, 51, 132, 0.4);
+}
+
+.back-btn {
+    background: linear-gradient(45deg, #6c757d, #adb5bd);
+    box-shadow: 0 3px 10px rgba(108, 117, 125, 0.4);
+}
+
+.nav-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(214, 51, 132, 0.6);
+}
+
+.back-btn:hover {
+    box-shadow: 0 5px 15px rgba(108, 117, 125, 0.6);
+}
+
+.nav-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.page-indicators {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.page-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ddd;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.page-indicator.active {
+    background: #d63384;
+    transform: scale(1.2);
+}
+
+/* Music Player */
+.music-player {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    background: rgba(255,255,255,0.9);
+    padding: 1rem;
+    border-radius: 50px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    animation: fadeInUp 1s ease-out 1.5s both;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.music-toggle {
+    background: #d63384;
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.music-toggle:hover {
+    background: #c02d6b;
+    transform: scale(1.1);
+}
+
+.music-info p {
+    color: #333;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .cover-content {
+        max-width: 350px;
+        padding: 1.5rem;
+    }
+    
+    .cover-title h1 {
+        font-size: 2.8rem;
+    }
+    
+    .subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .photo-placeholder {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .content-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .moments-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .photo-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .messages-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .birthday-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .navigation {
+        bottom: 1rem;
+        padding: 0.8rem 1.5rem;
+    }
+    
+    .nav-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    .music-player {
+        top: 1rem;
+        right: 1rem;
+        padding: 0.8rem;
+    }
+    
+    .music-toggle {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .page {
+        padding: 1rem;
+    }
+    
+    .cover-content {
+        max-width: 300px;
+        padding: 1.5rem;
+    }
+    
+    .cover-title h1 {
+        font-size: 2.2rem;
+    }
+    
+    .photo-placeholder {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .photo-gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Animation Classes */
+.fade-in {
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.slide-in-left {
+    animation: slideInLeft 0.8s ease-in-out;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.slide-in-right {
+    animation: slideInRight 0.8s ease-in-out;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+}

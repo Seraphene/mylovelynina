@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story - Virtual Scrapbook</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="scrapbook-container">
+        <!-- Cover Page -->
+        <div class="page cover-page active" id="cover">
+            <div class="cover-content">
+                <div class="cover-title">
+                    <h1>Our Love Story</h1>
+                    <p class="subtitle">A Virtual Scrapbook</p>
+                    <p class="dedication">Made with ❤️ for the most amazing person</p>
+                </div>
+                <div class="cover-image">
+                    <div class="photo-placeholder">
+                        <i class="fas fa-heart"></i>
+                        <p>Add your favorite photo here</p>
+                    </div>
+                </div>
+                <button class="open-book-btn" onclick="openScrapbook()">
+                    <i class="fas fa-book-open"></i>
+                    Open Our Story
+                </button>
+            </div>
+        </div>
+
+        <!-- Scrapbook Pages -->
+        <div class="scrapbook-pages" id="scrapbook">
+            <!-- Page 1: First Meeting -->
+            <div class="page scrapbook-page" id="page1">
+                <div class="page-content">
+                    <div class="page-header">
+                        <h2><i class="fas fa-star"></i> How We Met</h2>
+                        <div class="page-number">1</div>
+                    </div>
+                    <div class="content-grid">
+                        <div class="text-content">
+                            <p class="story-text">
+                                Remember that day when our eyes first met? It was like the whole world stopped for a moment. 
+                                I knew from that instant that you were someone special, someone who would change my life forever.
+                            </p>
+                            <div class="memory-box">
+                                <h3>Our First Memory</h3>
+                                <p>Date: [Add the date you first met]</p>
+                                <p>Place: [Add where you first met]</p>
+                                <p>What made it special: [Add what made that moment special]</p>
+                            </div>
+                        </div>
+                        <div class="photo-content">
+                            <div class="photo-placeholder">
+                                <i class="fas fa-camera"></i>
+                                <p>Add a photo from when you first met</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 2: First Date -->
+            <div class="page scrapbook-page" id="page2">
+                <div class="page-content">
+                    <div class="page-header">
+                        <h2><i class="fas fa-heart"></i> Our First Date</h2>
+                        <div class="page-number">2</div>
+                    </div>
+                    <div class="content-grid">
+                        <div class="photo-content">
+                            <div class="photo-placeholder">
+                                <i class="fas fa-camera"></i>
+                                <p>Add a photo from your first date</p>
+                            </div>
+                        </div>
+                        <div class="text-content">
+                            <p class="story-text">
+                                That first date was magical. I was so nervous, but you made everything feel so natural and comfortable. 
+                                We talked for hours, and I knew I never wanted the night to end.
+                            </p>
+                            <div class="memory-box">
+                                <h3>First Date Details</h3>
+                                <p>Date: [Add the date]</p>
+                                <p>Where we went: [Add the location]</p>
+                                <p>What we did: [Add activities]</p>
+                                <p>My favorite moment: [Add your favorite moment]</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 3: Special Moments -->
+            <div class="page scrapbook-page" id="page3">
+                <div class="page-content">
+                    <div class="page-header">
+                        <h2><i class="fas fa-sparkles"></i> Special Moments</h2>
+                        <div class="page-number">3</div>
+                    </div>
+                    <div class="moments-grid">
+                        <div class="moment-card">
+                            <div class="photo-placeholder small">
+                                <i class="fas fa-image"></i>
+                            </div>
+                            <h4>First "I Love You"</h4>
+                            <p>[Add the story of when you first said "I love you"]</p>
+                        </div>
+                        <div class="moment-card">
+                            <div class="photo-placeholder small">
+                                <i class="fas fa-image"></i>
+                            </div>
+                            <h4>Our First Trip</h4>
+                            <p>[Add details about your first trip together]</p>
+                        </div>
+                        <div class="moment-card">
+                            <div class="photo-placeholder small">
+                                <i class="fas fa-image"></i>
+                            </div>
+                            <h4>Meeting the Family</h4>
+                            <p>[Add the story of meeting each other's families]</p>
+                        </div>
+                        <div class="moment-card">
+                            <div class="photo-placeholder small">
+                                <i class="fas fa-image"></i>
+                            </div>
+                            <h4>Anniversary</h4>
+                            <p>[Add your anniversary celebration story]</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 4: Photo Gallery -->
+            <div class="page scrapbook-page" id="page4">
+                <div class="page-content">
+                    <div class="page-header">
+                        <h2><i class="fas fa-images"></i> Our Photo Gallery</h2>
+                        <div class="page-number">4</div>
+                    </div>
+                    <div class="photo-gallery">
+                        <div class="gallery-item">
+                            <div class="photo-placeholder">
+                                <i class="fas fa-camera"></i>
+                                <p>Add your favorite photos here</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <div class="photo-placeholder">
+                                <i class="fas fa-camera"></i>
+                                <p>Add your favorite photos here</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <div class="photo-placeholder">
+                                <i class="fas fa-camera"></i>
+                                <p>Add your favorite photos here</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <div class="photo-placeholder">
+                                <i class="fas fa-camera"></i>
+                                <p>Add your favorite photos here</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <div class="photo-placeholder">
+                                <i class="fas fa-camera"></i>
+                                <p>Add your favorite photos here</p>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <div class="photo-placeholder">
+                                <i class="fas fa-camera"></i>
+                                <p>Add your favorite photos here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 5: Love Letters -->
+            <div class="page scrapbook-page" id="page5">
+                <div class="page-content">
+                    <div class="page-header">
+                        <h2><i class="fas fa-envelope"></i> Love Letters</h2>
+                        <div class="page-number">5</div>
+                    </div>
+                    <div class="love-letters">
+                        <div class="letter">
+                            <h3>Why I Love You</h3>
+                            <p>
+                                [Write a heartfelt letter about why you love her. Include specific things you love about her personality, 
+                                the way she makes you feel, and what she means to you.]
+                            </p>
+                        </div>
+                        <div class="letter">
+                            <h3>My Favorite Things About You</h3>
+                            <ul>
+                                <li>[Add something you love about her]</li>
+                                <li>[Add something you love about her]</li>
+                                <li>[Add something you love about her]</li>
+                                <li>[Add something you love about her]</li>
+                                <li>[Add something you love about her]</li>
+                            </ul>
+                        </div>
+                        <div class="letter">
+                            <h3>Our Future Together</h3>
+                            <p>
+                                [Write about your dreams and hopes for your future together. What adventures do you want to have? 
+                                What milestones do you want to celebrate together?]
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 6: Messages from Friends -->
+            <div class="page scrapbook-page" id="page6">
+                <div class="page-content">
+                    <div class="page-header">
+                        <h2><i class="fas fa-users"></i> Messages from Friends & Family</h2>
+                        <div class="page-number">6</div>
+                    </div>
+                    <div class="messages-grid">
+                        <div class="message-card">
+                            <h4>From [Friend's Name]</h4>
+                            <p>"[Add a message from a friend about your girlfriend]"</p>
+                        </div>
+                        <div class="message-card">
+                            <h4>From [Family Member]</h4>
+                            <p>"[Add a message from family about your girlfriend]"</p>
+                        </div>
+                        <div class="message-card">
+                            <h4>From [Another Friend]</h4>
+                            <p>"[Add another message from a friend]"</p>
+                        </div>
+                        <div class="message-card">
+                            <h4>From [Another Family Member]</h4>
+                            <p>"[Add another message from family]"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 7: Birthday Wishes -->
+            <div class="page scrapbook-page" id="page7">
+                <div class="page-content">
+                    <div class="page-header">
+                        <h2><i class="fas fa-birthday-cake"></i> Happy Birthday!</h2>
+                        <div class="page-number">7</div>
+                    </div>
+                    <div class="birthday-content">
+                        <div class="birthday-message">
+                            <h3>To the Most Amazing Person in My Life</h3>
+                            <p>
+                                Happy Birthday, my love! 🎉🎂✨
+                            </p>
+                            <p>
+                                [Write a special birthday message here. Tell her how much she means to you, 
+                                how grateful you are to have her in your life, and how excited you are to celebrate another year with her.]
+                            </p>
+                            <p>
+                                May this new year of life bring you endless joy, laughter, and all the happiness you deserve. 
+                                You make every day brighter just by being in it.
+                            </p>
+                            <p>
+                                With all my love,<br>
+                                [Your Name] ❤️
+                            </p>
+                        </div>
+                        <div class="birthday-wishes">
+                            <h3>Birthday Wishes for You</h3>
+                            <div class="wish-list">
+                                <div class="wish-item">🌟 May all your dreams come true</div>
+                                <div class="wish-item">💕 May you always feel loved and cherished</div>
+                                <div class="wish-item">😊 May every day bring you joy and laughter</div>
+                                <div class="wish-item">🎁 May this year be filled with amazing surprises</div>
+                                <div class="wish-item">❤️ May our love grow stronger with each passing day</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation" id="navigation">
+            <button class="nav-btn back-btn" onclick="goBackToCover()" id="backBtn" title="Back to Cover">
+                <i class="fas fa-home"></i>
+            </button>
+            <button class="nav-btn prev-btn" onclick="previousPage()" id="prevBtn">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="page-indicators" id="pageIndicators">
+                <!-- Page indicators will be generated by JavaScript -->
+            </div>
+            <button class="nav-btn next-btn" onclick="nextPage()" id="nextBtn">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <!-- Music Player -->
+        <div class="music-player" id="musicPlayer">
+            <button class="music-toggle" onclick="toggleMusic()">
+                <i class="fas fa-music"></i>
+            </button>
+            <div class="music-info">
+                <p>Our Song</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
